@@ -26,7 +26,6 @@ def create_process(config):
         ),
         utils.ValidateTableSchemaStep({
             'ogc_fid': 'integer',
-            'gid': 'numeric',
             'fna': 'varchar',
             'gna': 'varchar',
             'nam': 'varchar',
@@ -103,6 +102,9 @@ class EducationalInstitutionsExtractionStep(transformers.EntitiesExtractionStep)
 
         def fix_source(row):
             row.sag = str(row.sag).replace('? DIE', '- DIEE')
+
+        # Dos entidades tienen el código repetido
+        patch.delete(tmp_entities, ctx, cue='700118500')
 
         patch.apply_fn(tmp_entities, fix_source, ctx, tmp_entities.sag.like("%? DIE"))
 

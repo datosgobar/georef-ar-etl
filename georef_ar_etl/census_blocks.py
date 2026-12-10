@@ -20,7 +20,7 @@ def create_process(config):
         utils.ValidateTableSchemaStep({
             'ogc_fid': 'integer',
             'fid': 'numeric',
-            'id': 'varchar',
+            'id': 'double',
             'cpr': 'varchar',
             'jur': 'varchar',
             'cde': 'varchar',

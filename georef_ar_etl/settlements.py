@@ -126,19 +126,21 @@ def create_process(config):
             'ogc_fid': 'integer',
             'gid': 'numeric',
             'tipo_asent': 'varchar',
-            'nombre_geo': 'varchar',
-            'codigo_ase': 'varchar',
-            'nombre_agl': 'varchar',
-            'codigo_agl': 'varchar',
-            'nombre_dep': 'varchar',
-            'codigo_ind': 'varchar',
-            'nombre_pro': 'varchar',
-            'codigo_in0': 'varchar',
-            'latitud_gr': 'varchar',
-            'longitud_g': 'varchar',
-            'latitud_g0': 'varchar',
-            'longitud_0': 'varchar',
-            'fuente_de_': 'varchar',
+            'nom_agl': 'varchar',
+            'cod_ase': 'varchar',
+            'nom_aglo': 'varchar',
+            'cod_aglo': 'varchar',
+            'cod_agl': 'varchar',
+            'nom_depto': 'varchar',
+            'cod_depto': 'varchar',
+            'cod_pcia': 'varchar',
+            'nom_pcia': 'varchar',
+            'lat_gd': 'varchar',
+            'long_gd': 'varchar',
+            'lat_gs': 'varchar',
+            'long_gs': 'varchar',
+            'fdc': 'varchar',
+            'fna': 'varchar',
             'geom': 'geometry',
         })
     ])
@@ -331,10 +333,10 @@ class SettlementsMergeStep(Step):
         for tmp_table in [entities]:
             for row in tmp_table:
                 values.append({
-                    'codigo_ase': getattr(row, 'codigo_ase'),
-                    'nombre_geo': getattr(row, 'nombre_geo'),
+                    'codigo_ase': getattr(row, 'cod_ase'),
+                    'nombre_geo': getattr(row, 'fna'),
                     'tipo_asent': getattr(row, 'tipo_asent'),
-                    'fuente_de_': getattr(row, 'fuente_de_', getattr(row, 'fuente_de_', None)),
+                    'fuente_de_': getattr(row, 'fdc', getattr(row, 'fdc', None)),
                     'geom': f'SRID=4326;{to_shape(getattr(row, "geom")).wkt}'
                 })
 

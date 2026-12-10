@@ -24,7 +24,7 @@ def create_process(config):
         utils.ValidateTableSchemaStep({
             'ogc_fid': 'integer',
             'fid': 'numeric',
-            'id': 'numeric',
+            'id': 'varchar',
             'dpto': 'varchar',
             'jur': 'varchar',
             'codaglo': 'varchar',
