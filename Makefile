@@ -78,6 +78,10 @@ establecimientos_educativos:
 instituciones_universitarias:
 	$(ETL_COMMAND) -p instituciones_universitarias
 
+# Ejecuta el proceso de establecimientos de salud
+establecimientos_salud:
+	$(ETL_COMMAND) -p establecimientos_salud
+
 # Ejecuta todos los procesos, pero solo la parte de generación de archivos
 files:
 	$(ETL_COMMAND) -p provincias --start 8 --no-mail

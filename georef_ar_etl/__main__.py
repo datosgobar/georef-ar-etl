@@ -5,7 +5,7 @@ from fs import osfs
 from .exceptions import ProcessException
 from .context import Context, Report, RUN_MODES, get_mail_groups
 from . import read_config, get_logger, create_engine, constants, models, agglomerations, census_tracts, census_blocks, \
-    educational_institutions, university_institutions
+    educational_institutions, university_institutions, health_establishments
 from . import provinces, departments, local_governments
 from . import settlements, localities, census_localities
 from . import streets, intersections, street_blocks
@@ -26,6 +26,7 @@ PROCESSES = [
     constants.STREET_BLOCKS,
     constants.EDUCATIONAL_INSTITUTIONS,
     constants.UNIVERSITY_INSTITUTIONS,
+    constants.HEALTH_ESTABLISHMENTS,
     constants.SYNONYMS,
     constants.EXCLUDING_TERMS
 ]
@@ -45,6 +46,7 @@ MODULES = [
     street_blocks,
     educational_institutions,
     university_institutions,
+    health_establishments,
     synonyms,
     excluding_terms
 ]

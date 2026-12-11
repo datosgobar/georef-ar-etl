@@ -1513,3 +1513,70 @@ class UniversityInstitution(Base, EntityMixin, InProvinceMixin, InDepartmentMixi
                 'nombre': self.departamento_nombre(session)
             },
         }
+
+class HealthEstablishment(Base, EntityMixin, InProvinceMixin, InDepartmentMixin, InCensusLocalityMixin, InNullableLocalityMixin):
+    """Modelo utilizado para representar establecimientos educativos.
+
+    Attributes:
+        __tablename__ (str): Nombre de la tabla.
+        _id_len (int): Longitud de los IDs.
+        geometría (geoalchemy2.Geometry): Geometría del establecimiento educativo.
+
+    """
+
+    __tablename__ = constants.HEALTH_ESTABLISHMENTS_ETL_TABLE
+    _id_len = constants.HEALTH_ESTABLISHMENTS_ID_LEN
+
+    gestion = Column(String, nullable=False)
+    tipologia_sigla = Column(String, nullable=True)
+    tipologia_nombre = Column(String, nullable=False)
+    domicilio = Column(String, nullable=False)
+    lon = Column(Float, nullable=False)
+    lat = Column(Float, nullable=False)
+    geometria = Column(Geometry('MULTIPOINT', srid=SRID), nullable=False)
+
+    def to_dict(self, session):
+        """Retorna una representación de la entidad como diccionario 'dict'.
+        Los campos compuestos (que contienen varios valores) se representan
+        también como diccionarios de varios valores. El resultado puede ser
+        utilizado para serializar fácilmente la entidad a formatos como JSON.
+
+        Args:
+            session (sqlalchemy.orm.session.Session): Sesión de base de datos.
+
+        Returns:
+            dict: Entidad en forma de diccionario.
+
+        """
+        return {
+            'id': self.id,
+            'nombre': self.nombre,
+            'fuente': self.fuente,
+            'categoria': self.categoria,
+            'gestion': self.gestion,
+            'tipologia_sigla': self.tipologia_sigla,
+            'tipologia_nombre': self.tipologia_nombre,
+            'domicilio': self.domicilio,
+            'centroide': {
+                'lon': self.lon,
+                'lat': self.lat
+            },
+            'geometria': json.loads(session.scalar(
+                self.geometria.ST_AsGeoJSON())),
+            'provincia': {
+                'id': self.provincia_id,
+                'nombre': self.provincia_nombre(session)
+            },
+            'departamento': {
+                'id': self.departamento_id,
+                'nombre': self.departamento_nombre(session)
+            },
+            'localidad_censal': {
+                'id': self.localidad_censal_id,
+                'nombre': self.localidad_censal_nombre(session)
+            },
+            'localidad': {
+                "id": self.localidad_id,
+                'nombre': self.localidad_nombre(session)
+            },
+        }
