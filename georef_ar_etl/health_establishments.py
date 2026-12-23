@@ -5,7 +5,7 @@ from .exceptions import ValidationException
 from .loaders import CompositeStepCreateFile, CompositeStepCopyFile
 from .process import Process
 from .models import Province, Department, HealthEstablishment, Locality, CensusLocality
-from . import extractors, loaders, utils, constants, transformers
+from . import extractors, loaders, utils, constants, transformers, patch
 
 
 def create_process(config):
@@ -61,6 +61,10 @@ class HealthEstablishmentsExtractionStep(transformers.EntitiesExtractionStep):
                          entity_class_pkey='id',
                          tmp_entity_class_pkey='establecimiento_id')
 
+    def _patch_tmp_entities(self, tmp_entities, ctx):
+        patch.delete(tmp_entities, ctx, latitud='')
+        patch.delete(tmp_entities, ctx, longitud='')
+
     def _run_internal(self, tmp_entity, ctx):
         return super()._run_internal(tmp_entity, ctx)
 
@@ -85,7 +89,6 @@ class HealthEstablishmentsExtractionStep(transformers.EntitiesExtractionStep):
             )
 
         localidad_id = establishment.localidad_id
-        localidad_nombre = establishment.localidad_nombre
         prov_id = localidad_id[:constants.PROVINCE_ID_LEN]
         dept_id = localidad_id[:constants.DEPARTMENT_ID_LEN]
         census_loc_id = localidad_id[:constants.CENSUS_LOCALITY_ID_LEN]
